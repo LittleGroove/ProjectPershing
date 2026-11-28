@@ -1,0 +1,33 @@
+name: Pershing Mod Manager
+
+# Runs when the manager's folder or these workflows change. Markdown-only
+# changes are skipped.
+on:
+  push:
+    branches: [main]
+    paths:
+      - PershingModManager/**
+      - "!**/*.md"
+      - .github/workflows/manager.yml
+      - .github/workflows/rust.yml
+  pull_request:
+    paths:
+      - PershingModManager/**
+      - "!**/*.md"
+      - .github/workflows/manager.yml
+      - .github/workflows/rust.yml
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: CI
+    uses: ./.github/workflows/rust.yml
+    with:
+      project: PershingModManager

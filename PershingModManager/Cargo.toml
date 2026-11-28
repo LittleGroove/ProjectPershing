@@ -1,0 +1,28 @@
+[package]
+name = "pershing-mod-manager"
+description = "Pershing Mod Manager"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+publish = false
+# `license` is unset until the licence is chosen.
+
+[dependencies]
+
+[lints.rust]
+unsafe_code = "deny"     # allow locally with #[allow(unsafe_code)] plus a // SAFETY: comment
+unreachable_pub = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "warn"
+todo = "warn"
+print_stderr = "allow"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+
+# This project is its own Cargo workspace. Libraries inside this folder join
+# it automatically when they are added as path dependencies.
+[workspace]

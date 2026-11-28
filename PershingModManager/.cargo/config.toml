@@ -1,0 +1,7 @@
+[alias]
+lint = "clippy --workspace --all-targets --all-features --locked -- -D warnings"
+
+# Windows (MSVC): statically link the C runtime so shipped binaries run on
+# machines that don't have the Visual C++ Redistributable installed.
+[target.'cfg(all(windows, target_env = "msvc"))']
+rustflags = ["-C", "target-feature=+crt-static"]

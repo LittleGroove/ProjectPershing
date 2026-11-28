@@ -1,0 +1,6 @@
+# Pinned so every machine and CI runner builds with the same compiler.
+# Bump deliberately rather than floating on "stable".
+[toolchain]
+channel = "1.100.0"
+profile = "minimal"
+components = ["rustfmt", "clippy", "rust-src"]

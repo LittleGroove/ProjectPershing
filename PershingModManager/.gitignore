@@ -1,0 +1,17 @@
+# Build output
+/target/
+
+# Rust
+**/*.rs.bk
+*.pdb
+
+# Coverage and reports
+lcov.info
+*.profraw
+
+# OS and editor files
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+.idea/
